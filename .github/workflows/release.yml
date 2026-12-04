@@ -1,0 +1,46 @@
+name: Release
+
+# Publishes the package to npm with provenance when a version tag
+# (e.g. v0.1.0) is pushed. Provenance is a hard requirement for n8n
+# Verified Community Node status: the package must be published from
+# GitHub Actions with the --provenance flag, which needs the
+# id-token: write permission below.
+#
+# Requires one repository secret: NPM_TOKEN (an npm automation or
+# granular access token with publish rights on this package).
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to npm with provenance
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

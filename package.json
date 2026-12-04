@@ -1,0 +1,46 @@
+{
+  "author": {
+    "name": "AgentLogicHQ"
+  },
+  "description": "n8n node for the AgentLogic Chain Data API: pay-per-call on-chain reads (EVM balances, tokens, blocks, transactions, ENS, gas, Bitcoin, Lightning, Solana) authenticated with an AgentLogic API key",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-n8n-nodes-base": "^2.0.0",
+    "n8n-workflow": "*",
+    "typescript": "~5.5.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "homepage": "https://github.com/AgentLogicHQ/n8n-nodes-agentlogic-chain-data",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "n8n": {
+    "credentials": [
+      "dist/credentials/AgentLogicApi.credentials.js"
+    ],
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/AgentLogicChainData/AgentLogicChainData.node.js"
+    ]
+  },
+  "name": "n8n-nodes-agentlogic-chain-data",
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AgentLogicHQ/n8n-nodes-agentlogic-chain-data.git"
+  },
+  "scripts": {
+    "build": "tsc && cp nodes/AgentLogicChainData/agentlogic.svg dist/nodes/AgentLogicChainData/",
+    "test:node": "node test/run-node.js",
+    "lint": "eslint credentials nodes --ext .ts"
+  },
+  "version": "0.1.0"
+}
